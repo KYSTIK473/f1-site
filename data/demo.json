@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "source": "f1-demo",
+  "drivers": [
+    {
+      "key": "iris",
+      "name": "Iris Vale",
+      "nationality": "British"
+    },
+    {
+      "key": "leon",
+      "name": "Leon Hart",
+      "nationality": "German"
+    },
+    {
+      "key": "noor",
+      "name": "Noor Malik",
+      "nationality": "Dutch"
+    },
+    {
+      "key": "luca",
+      "name": "Luca Moretti",
+      "nationality": "Italian"
+    }
+  ],
+  "constructors": [
+    {
+      "key": "nova",
+      "name": "Nova Racing"
+    },
+    {
+      "key": "orion",
+      "name": "Orion GP"
+    },
+    {
+      "key": "apex",
+      "name": "Apex Motorsport"
+    }
+  ],
+  "circuits": [
+    {
+      "key": "north",
+      "name": "North Harbour",
+      "country": "United Kingdom"
+    },
+    {
+      "key": "alpine",
+      "name": "Alpine Park",
+      "country": "Italy"
+    }
+  ],
+  "seasons": [
+    {
+      "key": "2099",
+      "year": 2099,
+      "name": "Демонстрационный чемпионат"
+    }
+  ],
+  "rounds": [
+    {
+      "key": "north",
+      "season": "2099",
+      "circuit": "north",
+      "number": 1,
+      "name": "North Harbour Grand Prix"
+    },
+    {
+      "key": "alpine",
+      "season": "2099",
+      "circuit": "alpine",
+      "number": 2,
+      "name": "Alpine Grand Prix"
+    }
+  ],
+  "sessions": [
+    {
+      "key": "north/qualifying",
+      "round": "north",
+      "kind": "qualifying",
+      "publish": true,
+      "full_points": true,
+      "results": [
+        {
+          "driver": "leon",
+          "constructor": "nova",
+          "position": 1,
+          "q1_ms": 80132,
+          "q2_ms": 79081,
+          "q3_ms": 78102
+        },
+        {
+          "driver": "iris",
+          "constructor": "nova",
+          "position": 2,
+          "q1_ms": 80264,
+          "q2_ms": 79162,
+          "q3_ms": 78204
+        },
+        {
+          "driver": "noor",
+          "constructor": "orion",
+          "position": 3,
+          "q1_ms": 80396,
+          "q2_ms": 79243,
+          "q3_ms": null
+        },
+        {
+          "driver": "luca",
+          "constructor": "orion",
+          "position": 4,
+          "q1_ms": 80528,
+          "q2_ms": null,
+          "q3_ms": null
+        }
+      ]
+    },
+    {
+      "key": "north/sprint",
+      "round": "north",
+      "kind": "sprint",
+      "publish": true,
+      "full_points": true,
+      "results": [
+        {
+          "driver": "leon",
+          "constructor": "nova",
+          "position": 1,
+          "grid": 1,
+          "fastest_lap": false,
+          "status": "finished"
+        },
+        {
+          "driver": "iris",
+          "constructor": "nova",
+          "position": 2,
+          "grid": 2,
+          "fastest_lap": false,
+          "status": "finished"
+        },
+        {
+          "driver": "noor",
+          "constructor": "orion",
+          "position": 3,
+          "grid": 3,
+          "fastest_lap": false,
+          "status": "finished"
+        },
+        {
+          "driver": "luca",
+          "constructor": "orion",
+          "position": 4,
+          "grid": 4,
+          "fastest_lap": false,
+          "status": "finished"
+        }
+      ]
+    },
+    {
+      "key": "north/race",
+      "round": "north",
+      "kind": "race",
+      "publish": true,
+      "full_points": true,
+      "results": [
+        {
+          "driver": "iris",
+          "constructor": "nova",
+          "position": 1,
+          "grid": 2,
+          "fastest_lap": true,
+          "status": "finished"
+        },
+        {
+          "driver": "leon",
+          "constructor": "nova",
+          "position": 2,
+          "grid": 1,
+          "fastest_lap": false,
+          "status": "finished"
+        },
+        {
+          "driver": "noor",
+          "constructor": "orion",
+          "position": 3,
+          "grid": 4,
+          "fastest_lap": false,
+          "status": "finished"
+        },
+        {
+          "driver": "luca",
+          "constructor": "orion",
+          "position": null,
+          "grid": 3,
+          "fastest_lap": false,
+          "status": "dnf"
+        }
+      ]
+    },
+    {
+      "key": "alpine/race",
+      "round": "alpine",
+      "kind": "race",
+      "publish": false,
+      "full_points": true,
+      "results": [
+        {
+          "driver": "noor",
+          "constructor": "orion",
+          "position": 1,
+          "grid": 2,
+          "fastest_lap": false,
+          "status": "finished"
+        },
+        {
+          "driver": "iris",
+          "constructor": "nova",
+          "position": 2,
+          "grid": 3,
+          "fastest_lap": true,
+          "status": "finished"
+        },
+        {
+          "driver": "leon",
+          "constructor": "apex",
+          "position": 3,
+          "grid": 1,
+          "fastest_lap": false,
+          "status": "finished"
+        },
+        {
+          "driver": "luca",
+          "constructor": "orion",
+          "position": null,
+          "grid": 4,
+          "fastest_lap": false,
+          "status": "dns"
+        }
+      ]
+    }
+  ]
+}

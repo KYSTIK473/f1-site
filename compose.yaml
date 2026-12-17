@@ -1,0 +1,112 @@
+x-backend: &backend
+  image: f1-stats-backend:local
+  pull_policy: never
+
+x-pg-env: &pg-env
+  PGHOST: db
+  PGDATABASE: f1
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: f1
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      MIGRATOR_PASSWORD: ${MIGRATOR_PASSWORD:?set MIGRATOR_PASSWORD}
+      APP_PASSWORD: ${APP_PASSWORD:?set APP_PASSWORD}
+      IMPORT_PASSWORD: ${IMPORT_PASSWORD:?set IMPORT_PASSWORD}
+    volumes:
+      - championship:/var/lib/postgresql
+      - ./infra/10-roles.sql:/docker-entrypoint-initdb.d/10-roles.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d f1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  migrate:
+    <<: *backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: runtime
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      <<: *pg-env
+      PGUSER: f1_migrator
+      PGPASSWORD: ${MIGRATOR_PASSWORD}
+    command: ["alembic", "upgrade", "head"]
+  api:
+    <<: *backend
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      <<: *pg-env
+      PGUSER: f1_web
+      PGPASSWORD: ${APP_PASSWORD}
+      IMPORT_PASSWORD: ${IMPORT_PASSWORD}
+      F1_DATA_DIR: /srv/data
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    command: ["python", "-m", "app.run_api"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  web:
+    build: ./frontend
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:80"
+  import:
+    <<: *backend
+    profiles: ["tools"]
+    environment:
+      <<: *pg-env
+      PGUSER: f1_loader
+      PGPASSWORD: ${IMPORT_PASSWORD}
+      F1_DATA_DIR: /srv/data
+    entrypoint: ["python", "-m", "app.modules.imports"]
+    command: ["/srv/data/demo.json"]
+  admin:
+    <<: *backend
+    profiles: ["tools"]
+    environment:
+      <<: *pg-env
+      PGUSER: f1_migrator
+      PGPASSWORD: ${MIGRATOR_PASSWORD}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:?set ADMIN_USERNAME}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD}
+    command: ["python", "-m", "app.modules.auth.bootstrap"]
+  test-db:
+    image: postgres:18
+    profiles: ["test"]
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    tmpfs:
+      - /var/lib/postgresql
+    volumes:
+      - ./infra/test-roles.sql:/docker-entrypoint-initdb.d/10-roles.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  tests:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: tests
+    profiles: ["test"]
+    environment:
+      TEST_PGHOST: test-db
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+    depends_on:
+      test-db:
+        condition: service_healthy
+volumes:
+  championship:
